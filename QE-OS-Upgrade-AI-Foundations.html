@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>The QE Operating System Just Got an Upgrade · AI Foundations for QA</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05030f;--card:#0e0b1f;--bd:rgba(139,92,246,0.22);--a1:#7c3aed;--a2:#06b6d4;--wh:#f0eeff;--md:#b8b3d4;--md2:#d4d0ee;--dm:#5a547a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Outfit',sans-serif;color:var(--wh);overflow:hidden;height:100vh;width:100vw;user-select:none;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 12% 18%,rgba(124,58,237,0.16) 0%,transparent 60%),radial-gradient(ellipse 55% 45% at 88% 82%,rgba(6,182,212,0.1) 0%,transparent 60%);pointer-events:none;z-index:0;}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(139,92,246,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,0.035) 1px,transparent 1px);background-size:58px 58px;pointer-events:none;z-index:0;}
+.deck{position:relative;width:100%;height:100%;z-index:1;}
+.slide{position:absolute;top:43px;bottom:64px;left:0;right:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:72px 7vw 180px;opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;pointer-events:none;overflow-x:hidden;overflow-y:auto;}
+.slide.active{opacity:1;transform:translateY(0);pointer-events:all;}
+.ey{font-family:'DM Mono',monospace;font-size:.66rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#67e8f9;margin-bottom:.85rem;opacity:0;}
+.slide.active .ey{animation:fu .5s .1s ease forwards;}
+h1.hero{font-size:clamp(2.1rem,4.6vw,4rem);font-weight:900;line-height:1.04;max-width:980px;opacity:0;}
+.slide.active h1.hero{animation:fu .6s .2s ease forwards;}
+h2.ti{font-size:clamp(1.55rem,3vw,2.5rem);font-weight:800;line-height:1.1;max-width:920px;opacity:0;}
+.slide.active h2.ti{animation:fu .6s .2s ease forwards;}
+.gr{background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sb{font-size:clamp(.88rem,1.3vw,1rem);font-weight:300;line-height:1.7;color:var(--md2);max-width:820px;margin-top:.95rem;opacity:0;}
+.slide.active .sb{animation:fu .6s .4s ease forwards;}
+.rl{width:0;height:2px;background:linear-gradient(90deg,var(--a1),var(--a2),transparent);margin:.5rem 0 .85rem;}
+.slide.active .rl{animation:xl .5s .35s ease forwards;}
+
+/* ============ S1 · ADOPTION FUNNEL · SVG + STATS ============ */
+.fnl-wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:1.4rem;margin-top:1rem;max-width:1100px;width:100%;align-items:center;opacity:0;}
+.slide.active .fnl-wrap{animation:fu .6s .4s ease forwards;}
+.fnl-svg{width:100%;max-width:400px;}
+.fnl-stats{display:flex;flex-direction:column;gap:.55rem;}
+.fns{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:.7rem .9rem;display:flex;align-items:flex-start;gap:.85rem;position:relative;overflow:hidden;}
+.fns::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.fns.a::before{background:linear-gradient(180deg,#10b981,#34d399);}
+.fns.b::before{background:linear-gradient(180deg,#06b6d4,#38bdf8);}
+.fns.c::before{background:linear-gradient(180deg,#d97706,#fbbf24);}
+.fns.d::before{background:linear-gradient(180deg,#be123c,#f43f5e);}
+.fns-n{font-size:1.55rem;font-weight:900;line-height:1;min-width:62px;}
+.fns.a .fns-n{color:#34d399;}
+.fns.b .fns-n{color:#38bdf8;}
+.fns.c .fns-n{color:#fbbf24;}
+.fns.d .fns-n{color:#fb7185;}
+.fns-body{flex:1;}
+.fns-t{font-size:.82rem;font-weight:800;color:var(--wh);line-height:1.25;margin-bottom:.2rem;}
+.fns-d{font-size:.7rem;color:var(--md2);line-height:1.5;}
+
+/* ============ S2 · VOCAB GRID ============ */
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin-top:1rem;max-width:1080px;opacity:0;}
+.slide.active .vg{animation:fu .6s .4s ease forwards;}
+.vc{background:var(--card);border-radius:11px;padding:1rem 1.05rem;border:1px solid rgba(255,255,255,0.06);position:relative;overflow:hidden;}
+.vc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.vc.v1::before{background:linear-gradient(90deg,#7c3aed,#06b6d4);}
+.vc.v2::before{background:linear-gradient(90deg,#059669,#34d399);}
+.vc.v3::before{background:linear-gradient(90deg,#d97706,#fbbf24);}
+.vc.v4::before{background:linear-gradient(90deg,#be123c,#f43f5e);}
+.vc.v5::before{background:linear-gradient(90deg,#0ea5e9,#7c3aed);}
+.vc.v6::before{background:linear-gradient(90deg,#ec4899,#f43f5e);}
+.vc-icon{font-size:1.5rem;margin-bottom:.35rem;display:block;}
+.vc-tag{font-family:'DM Mono',monospace;font-size:.58rem;font-weight:500;letter-spacing:.16em;color:#a78bfa;margin-bottom:.3rem;}
+.vc-title{font-size:.95rem;font-weight:800;color:var(--wh);margin-bottom:.35rem;line-height:1.2;}
+.vc-desc{font-size:.74rem;color:var(--md2);line-height:1.55;}
+
+/* ============ S3 · THREE ASSISTANTS COMPARISON ============ */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:.95rem;margin-top:1rem;max-width:1100px;opacity:0;}
+.slide.active .tools{animation:fu .6s .4s ease forwards;}
+.tlc{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:1.05rem 1.1rem;position:relative;overflow:hidden;}
+.tlc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;}
+.tlc.t1::after{background:linear-gradient(90deg,#10b981,#34d399);}
+.tlc.t2::after{background:linear-gradient(90deg,#7c3aed,#a78bfa);}
+.tlc.t3::after{background:linear-gradient(90deg,#0ea5e9,#38bdf8);}
+.tlc-tag{font-family:'DM Mono',monospace;font-size:.6rem;font-weight:500;letter-spacing:.16em;color:#a78bfa;margin-bottom:.3rem;}
+.tlc-ic{font-size:1.55rem;margin-bottom:.3rem;display:block;}
+.tlc-h{font-size:1.02rem;font-weight:800;color:var(--wh);margin-bottom:.45rem;line-height:1.2;}
+.tlc-sec{font-family:'DM Mono',monospace;font-size:.6rem;font-weight:600;letter-spacing:.14em;color:#c4b5fd;margin-top:.6rem;margin-bottom:.3rem;}
+.tlc-li{font-size:.74rem;color:var(--md2);padding:.2rem 0;line-height:1.55;display:flex;gap:.45rem;}
+.tlc-li .tk{color:#4ade80;flex-shrink:0;font-weight:700;}
+.tlc-li .warn{color:#fb7185;flex-shrink:0;font-weight:700;}
+.tlc-tag-row{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.7rem;}
+.tlc-pill{font-family:'DM Mono',monospace;font-size:.58rem;padding:.2rem .48rem;border-radius:4px;background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.4);color:#d8c8ff;}
+
+/* ============ S4 · LAB STEPS + SCORING MATRIX ============ */
+.lab-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin-top:1rem;max-width:1100px;opacity:0;}
+.slide.active .lab-row{animation:fu .6s .4s ease forwards;}
+.lc{background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:.95rem 1.05rem;position:relative;}
+.lc::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;}
+.lc.s1::before{background:linear-gradient(180deg,#7c3aed,#06b6d4);}
+.lc.s2::before{background:linear-gradient(180deg,#06b6d4,#10b981);}
+.lc.s3::before{background:linear-gradient(180deg,#d97706,#fbbf24);}
+.lc-mins{position:absolute;top:.7rem;right:.9rem;font-family:'DM Mono',monospace;font-size:.62rem;color:#fbbf24;background:rgba(245,158,11,0.14);padding:.2rem .48rem;border-radius:4px;font-weight:500;}
+.lc-num{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.15em;color:#67e8f9;margin-bottom:.3rem;font-weight:500;}
+.lc-t{font-size:.92rem;font-weight:800;color:var(--wh);margin-bottom:.42rem;line-height:1.2;}
+.lc-d{font-size:.74rem;color:var(--md2);line-height:1.55;margin-bottom:.45rem;}
+.lc-tip{font-size:.68rem;color:#c4b5fd;font-style:italic;background:rgba(124,58,237,0.1);padding:.4rem .55rem;border-radius:5px;border-left:2px solid var(--a1);line-height:1.5;}
+.scor{margin-top:.95rem;max-width:1100px;width:100%;opacity:0;}
+.slide.active .scor{animation:fu .6s .55s ease forwards;}
+.scor-hd{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.16em;color:#67e8f9;margin-bottom:.45rem;font-weight:500;}
+.scor-tbl{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:.4rem;background:rgba(124,58,237,0.06);border:1px solid var(--bd);border-radius:8px;overflow:hidden;}
+.scor-th,.scor-td{padding:.55rem .7rem;font-size:.72rem;line-height:1.35;}
+.scor-th{background:rgba(124,58,237,0.18);font-weight:800;color:var(--wh);font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.06em;}
+.scor-td{color:var(--md2);border-top:1px solid rgba(139,92,246,0.1);}
+.scor-td.lbl{color:var(--wh);font-weight:700;font-size:.74rem;}
+.scor-td .num{font-size:.88rem;font-weight:800;background:linear-gradient(135deg,#a78bfa,#67e8f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* ============ TINY EXERCISE BOX ============ */
+.tex{background:linear-gradient(135deg,rgba(6,182,212,0.09),rgba(124,58,237,0.06));border:1px dashed rgba(6,182,212,0.5);border-radius:10px;padding:.85rem 1.05rem;margin-top:.95rem;max-width:880px;opacity:0;}
+.slide.active .tex{animation:fu .5s .65s ease forwards;}
+.tex-l{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.18em;color:#67e8f9;margin-bottom:.32rem;font-weight:500;}
+.tex-q{font-size:.8rem;color:var(--wh);font-weight:500;line-height:1.55;}
+.ex-big{background:linear-gradient(135deg,rgba(245,158,11,0.12),rgba(217,119,6,0.06));border:1px dashed rgba(245,158,11,0.55);border-radius:11px;padding:.9rem 1.15rem;margin-top:.95rem;max-width:1100px;opacity:0;}
+.slide.active .ex-big{animation:fu .6s .65s ease forwards;}
+.ex-big-l{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.18em;color:#fcd34d;margin-bottom:.38rem;font-weight:500;}
+.ex-big-d{font-size:.74rem;color:var(--md2);line-height:1.6;}
+.ex-big-d strong{color:var(--wh);}
+
+/* ============ S5 · CONCLUSION RECAP ============ */
+.recap{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:1rem;max-width:1100px;width:100%;opacity:0;}
+.slide.active .recap{animation:fu .6s .4s ease forwards;}
+.rc{background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:.95rem 1.05rem;display:flex;gap:.85rem;align-items:flex-start;position:relative;overflow:hidden;}
+.rc::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;}
+.rc.rc1::before{background:linear-gradient(180deg,#7c3aed,#06b6d4);}
+.rc.rc2::before{background:linear-gradient(180deg,#059669,#34d399);}
+.rc.rc3::before{background:linear-gradient(180deg,#d97706,#fbbf24);}
+.rc.rc4::before{background:linear-gradient(180deg,#be123c,#f43f5e);}
+.rc-num{font-family:'DM Mono',monospace;font-size:1.55rem;font-weight:800;line-height:1;min-width:42px;background:linear-gradient(135deg,#a78bfa,#67e8f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.rc-body{flex:1;}
+.rc-t{font-size:.9rem;font-weight:800;color:var(--wh);line-height:1.25;margin-bottom:.3rem;}
+.rc-d{font-size:.74rem;color:var(--md2);line-height:1.55;}
+
+/* ============ CHROME ============ */
+#prog-track{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,0.05);z-index:300;}
+#prog-fill{height:3px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .45s ease;}
+#chapter-bar{position:fixed;top:3px;left:0;right:0;display:flex;align-items:stretch;background:rgba(5,3,15,0.97);border-bottom:1px solid rgba(139,92,246,0.15);z-index:200;height:40px;backdrop-filter:blur(14px);}
+.ch-pill{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DM Mono',monospace;font-size:.6rem;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;color:#8b86aa;border-bottom:2px solid transparent;transition:all .25s;cursor:pointer;padding:0 6px;}
+.ch-pill.active{color:var(--wh);border-bottom-color:var(--a1);}
+.ch-pill .chdot{width:6px;height:6px;border-radius:50%;background:rgba(139,92,246,0.2);flex-shrink:0;transition:background .25s;}
+.ch-pill.active .chdot{background:var(--a1);}
+.chdiv{width:1px;background:rgba(139,92,246,0.14);margin:8px 0;}
+#v-ticker{position:fixed;bottom:64px;left:0;right:0;background:rgba(5,3,15,0.98);border-top:1px solid rgba(139,92,246,0.28);border-bottom:1px solid rgba(139,92,246,0.12);padding:12px 22px 13px;font-size:.82rem;text-align:center;z-index:199;display:none;backdrop-filter:blur(10px);line-height:1.6;max-height:96px;overflow:hidden;}
+#v-ticker.vis{display:block;}
+#v-ticker.cap-off{display:none !important;}
+.vcap-wrap{display:inline;color:var(--md2);}
+#vcap-past{color:#7a7596;opacity:.7;}
+#vcap-now{color:var(--wh);font-weight:600;background:linear-gradient(90deg,rgba(124,58,237,0.22),rgba(6,182,212,0.18));padding:1px 4px;border-radius:3px;box-shadow:0 0 0 1px rgba(139,92,246,0.25);}
+#vcap-future{color:#a8a3c8;}
+.v-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dm);margin-right:8px;vertical-align:middle;transition:background .3s;}
+.v-dot.on{background:#4ade80;animation:blink 1s infinite;}
+#controls{position:fixed;bottom:0;left:0;right:0;background:rgba(5,3,15,0.97);border-top:1px solid rgba(139,92,246,0.13);padding:9px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;z-index:198;backdrop-filter:blur(14px);min-height:58px;}
+.ctrl-left{display:flex;align-items:center;gap:8px;}
+.ctrl-right{display:flex;align-items:center;gap:10px;}
+.cbtn{border:none;cursor:pointer;border-radius:8px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.78rem;transition:all .2s;display:flex;align-items:center;gap:5px;white-space:nowrap;}
+.cbtn-auto{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;padding:9px 18px;}
+.cbtn-auto:hover{opacity:.88;transform:translateY(-1px);}
+.cbtn-auto.stop{background:linear-gradient(135deg,#dc2626,#b91c1c);}
+.cbtn-voice{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:var(--wh);padding:9px 16px;}
+.cbtn-voice:hover{background:rgba(255,255,255,0.12);}
+.cbtn-voice.on{background:rgba(244,63,94,0.18);border-color:#f43f5e;color:#fca5a5;}
+.cbtn-cap{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:var(--md2);padding:9px 12px;font-size:.75rem;letter-spacing:.04em;}
+.cbtn-cap:hover{background:rgba(255,255,255,0.12);color:var(--wh);}
+.cbtn-cap.on{background:rgba(124,58,237,0.18);border-color:rgba(124,58,237,0.55);color:#d8c8ff;}
+.cbtn-cap.off{opacity:.6;}
+.speed-wrap{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:0 4px 0 10px;height:36px;transition:all .2s;}
+.speed-wrap:hover{background:rgba(255,255,255,0.12);}
+.speed-wrap-lbl{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.1em;color:#a78bfa;text-transform:uppercase;font-weight:500;pointer-events:none;}
+.speed-select{appearance:none;-webkit-appearance:none;-moz-appearance:none;background:transparent;border:none;color:var(--wh);font-family:'DM Mono',monospace;font-size:.78rem;font-weight:600;padding:6px 22px 6px 4px;cursor:pointer;outline:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%23a78bfa' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 4px center;}
+.speed-select:focus{outline:1px solid var(--a1);outline-offset:1px;border-radius:4px;}
+.speed-select option{background:#0e0b1f;color:var(--wh);}
+.cbtn-nav{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);color:var(--md2);padding:9px 14px;}
+.cbtn-nav:hover{background:rgba(255,255,255,0.12);color:var(--wh);}
+.cbtn-nav:disabled{opacity:.32;cursor:not-allowed;}
+.ctr-num{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--md2);white-space:nowrap;}
+.dots-row{display:flex;gap:5px;align-items:center;flex-wrap:wrap;max-width:200px;}
+.dd{width:8px;height:8px;border-radius:50%;background:rgba(139,92,246,0.3);cursor:pointer;transition:all .2s;flex-shrink:0;}
+.dd.on{background:var(--a1);transform:scale(1.4);box-shadow:0 0 8px rgba(124,58,237,0.6);}
+.ch-lbl{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:1.8px;text-transform:uppercase;padding:4px 11px;border-radius:50px;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.4);color:#c4b5fd;white-space:nowrap;font-weight:500;}
+@keyframes fu{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+@keyframes xl{from{width:0;}to{width:110px;}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ===== Responsive: narrow viewports ===== */
+@media (max-width:900px){
+  .slide{padding:78px 5vw 200px;}
+  .fnl-wrap{grid-template-columns:1fr;gap:1rem;}
+  .fnl-svg{max-width:340px;margin:0 auto;}
+  .vg{grid-template-columns:repeat(2,1fr);}
+  .tools,.lab-row{grid-template-columns:1fr;}
+  .recap{grid-template-columns:1fr;}
+  .scor-tbl{grid-template-columns:1.2fr .9fr .9fr .9fr .9fr;}
+  .scor-th,.scor-td{padding:.45rem .4rem;font-size:.66rem;}
+}
+@media (max-width:600px){
+  .slide{padding:84px 5vw 220px;}
+  .vg{grid-template-columns:1fr;}
+  .recap{grid-template-columns:1fr;}
+  #controls{padding:8px 10px;gap:6px;}
+  .cbtn-auto{padding:8px 12px;font-size:.72rem;}
+  .cbtn-voice{padding:8px 10px;font-size:.72rem;}
+  .cbtn-cap{padding:8px 10px;font-size:.7rem;}
+  .speed-wrap{padding:0 4px 0 8px;height:34px;}
+  .speed-wrap-lbl{display:none;}
+  #v-ticker{font-size:.74rem;max-height:84px;padding:9px 14px 10px;}
+  .dots-row{max-width:120px;}
+  .ch-pill{font-size:.52rem;letter-spacing:1px;}
+}
+</style>
+</head>
+<body>
+<div id="prog-track"><div id="prog-fill" style="width:16.67%"></div></div>
+<div id="chapter-bar">
+  <div class="ch-pill active" id="ch1" onclick="jumpChapter(0)"><span class="chdot"></span>The Upgrade</div>
+  <div class="chdiv"></div>
+  <div class="ch-pill" id="ch2" onclick="jumpChapter(1)"><span class="chdot"></span>Foundations</div>
+  <div class="chdiv"></div>
+  <div class="ch-pill" id="ch3" onclick="jumpChapter(2)"><span class="chdot"></span>Hands-On Lab</div>
+  <div class="chdiv"></div>
+  <div class="ch-pill" id="ch4" onclick="jumpChapter(3)"><span class="chdot"></span>Wrap-Up</div>
+</div>
+<div id="v-ticker" aria-live="polite">
+  <span class="v-dot" id="vdot"></span>
+  <span class="vcap-wrap">
+    <span id="vcap-past"></span><span id="vcap-now"></span><span id="vcap-future"></span>
+  </span>
+</div>
+<div class="deck">
+
+<!-- S0: TITLE -->
+<div class="slide active" id="s0">
+  <div class="ey">Foundations · A QE Crash-Course</div>
+  <h1 class="hero">The QE Operating System<br><span class="gr">Just Got an Upgrade.</span><br>AI Foundations for QA.</h1>
+  <div class="rl"></div>
+  <p class="sb">For two decades the QE operating system ran on scripts, spreadsheets and stand-ups. In late 2025 it received its biggest patch yet — generative AI sat down at every QE desk. The patch is installed almost everywhere. The reboot is the hard part. This crash-course gives you the vocabulary, the three-assistant lineup, and a thirty-minute lab that turns curiosity into a habit.</p>
+  <div class="tex">
+    <div class="tex-l">⚡ WARM-UP · 30 SECONDS</div>
+    <div class="tex-q">Right now, how many AI assistants does your team have <em>approved</em>? Zero, one, three? If the answer is "everyone uses their own personal account," you're not alone — and you're not yet running the upgrade.</div>
+  </div>
+</div>
+
+<!-- S1: THE ADOPTION PARADOX -->
+<div class="slide" id="s1">
+  <div class="ey">FY 2025-26 · The Adoption Paradox</div>
+  <h2 class="ti">89% Are <span class="gr">Piloting</span>. Only 15% Have <span class="gr">Scaled</span>.</h2>
+  <div class="rl"></div>
+  <div class="fnl-wrap">
+    <svg class="fnl-svg" viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" aria-label="GenAI in QE adoption funnel" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="gFn1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+        <linearGradient id="gFn2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+        <linearGradient id="gFn3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d97706"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+        <linearGradient id="gFn4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#be123c"/><stop offset="1" stop-color="#f43f5e"/></linearGradient>
+      </defs>
+      <!-- Stage bands; widest at top. Bar widths chosen so every label fits comfortably. -->
+      <rect x="10" y="20" width="400" height="52" rx="6" fill="url(#gFn1)" opacity="0.92"/>
+      <text x="210" y="44" text-anchor="middle" fill="#05030f" font-family="Outfit" font-weight="800" font-size="13">PILOTING OR DEPLOYING</text>
+      <text x="210" y="62" text-anchor="middle" fill="#05030f" font-family="DM Mono,monospace" font-size="11">89%</text>
+
+      <rect x="50" y="88" width="320" height="52" rx="6" fill="url(#gFn2)" opacity="0.92"/>
+      <text x="210" y="112" text-anchor="middle" fill="#05030f" font-family="Outfit" font-weight="800" font-size="12">EXPERIMENTING</text>
+      <text x="210" y="130" text-anchor="middle" fill="#05030f" font-family="DM Mono,monospace" font-size="11">43%</text>
+
+      <rect x="80" y="156" width="260" height="52" rx="6" fill="url(#gFn3)" opacity="0.95"/>
+      <text x="210" y="180" text-anchor="middle" fill="#05030f" font-family="Outfit" font-weight="800" font-size="12">LIMITED USE-CASES</text>
+      <text x="210" y="198" text-anchor="middle" fill="#05030f" font-family="DM Mono,monospace" font-size="11">30%</text>
+
+      <rect x="110" y="224" width="200" height="52" rx="6" fill="url(#gFn4)" opacity="1"/>
+      <text x="210" y="248" text-anchor="middle" fill="#f0eeff" font-family="Outfit" font-weight="800" font-size="11">SCALED ENTERPRISE-WIDE</text>
+      <text x="210" y="266" text-anchor="middle" fill="#f0eeff" font-family="DM Mono,monospace" font-size="11">15%</text>
+
+      <text x="210" y="304" text-anchor="middle" fill="#a8a3c8" font-family="DM Mono,monospace" font-size="9" letter-spacing="2">THE QE GEN-AI FUNNEL · FY 2025-26</text>
+    </svg>
+    <div class="fnl-stats">
+      <div class="fns a"><div class="fns-n">89%</div><div class="fns-body"><div class="fns-t">Almost everyone is in motion</div><div class="fns-d">Up from previous years. Across industries, GenAI is no longer a side-experiment in QE — it's on the agenda everywhere.</div></div></div>
+      <div class="fns b"><div class="fns-n">37%</div><div class="fns-body"><div class="fns-t">In production, somewhere</div><div class="fns-d">One in three teams has GenAI live in at least one quality workflow — log triage, test ideation, doc summarisation.</div></div></div>
+      <div class="fns c"><div class="fns-n">52%</div><div class="fns-body"><div class="fns-t">Still in pilot</div><div class="fns-d">Half the field is past curiosity but stuck before scale. Pilots without a plan to land them is the new technical debt.</div></div></div>
+      <div class="fns d"><div class="fns-n">11%</div><div class="fns-body"><div class="fns-t">Non-adopters &mdash; tripled in a year</div><div class="fns-d">From 4% last year to 11% this year. After the rush, some teams have stepped back to ask harder questions. Strategic pause is not failure.</div></div></div>
+    </div>
+  </div>
+  <p class="sb" style="margin-top:.65rem;">The gap between 89% piloting and 15% scaled is where this crash-course lives. Foundations — shared vocabulary, approved tools, a repeatable habit — is how teams cross it.</p>
+</div>
+
+<!-- S2: VOCABULARY GRID -->
+<div class="slide" id="s2">
+  <div class="ey">Foundation 01 · The Shared Dictionary</div>
+  <h2 class="ti">Six Words That <span class="gr">Unlock Every Conversation</span></h2>
+  <div class="rl"></div>
+  <p class="sb">Most evangelism stalls at slogans because the words are not shared. Before any QE team can pilot a model, draft a prompt or argue about a hallucination, they need a common dictionary. Own these six and you can join every conversation that follows.</p>
+  <div class="vg">
+    <div class="vc v1"><span class="vc-icon">🧠</span><div class="vc-tag">TERM 01</div><div class="vc-title">LLM</div><div class="vc-desc">Large Language Model. A neural network trained on vast text that predicts the next token. The engine inside every chat assistant.</div></div>
+    <div class="vc v2"><span class="vc-icon">🧭</span><div class="vc-tag">TERM 02</div><div class="vc-title">Embedding</div><div class="vc-desc">A numeric vector that captures meaning. Two sentences with similar intent sit close together — the basis of semantic search and RAG.</div></div>
+    <div class="vc v3"><span class="vc-icon">📚</span><div class="vc-tag">TERM 03</div><div class="vc-title">RAG</div><div class="vc-desc">Retrieval-Augmented Generation. The model reads your documents at query time, so answers cite your data, not its memory.</div></div>
+    <div class="vc v4"><span class="vc-icon">🤖</span><div class="vc-tag">TERM 04</div><div class="vc-title">Agent</div><div class="vc-desc">An LLM with tools, memory and a goal. It plans, calls APIs, observes results and loops — it acts, not just replies.</div></div>
+    <div class="vc v5"><span class="vc-icon">💭</span><div class="vc-tag">TERM 05</div><div class="vc-title">Hallucination</div><div class="vc-desc">A confident, fluent answer that is factually wrong. The model fabricates plausibly because it has no concept of truth, only probability.</div></div>
+    <div class="vc v6"><span class="vc-icon">📉</span><div class="vc-tag">TERM 06</div><div class="vc-title">Drift</div><div class="vc-desc">Quality silently decays over time as inputs, data or the model itself change. Yesterday's green build can fail today on identical code.</div></div>
+  </div>
+  <div class="tex">
+    <div class="tex-l">⚡ TINY EXERCISE · 60 SECONDS</div>
+    <div class="tex-q">Which of these six can your team explain to a non-engineer right now, without Googling? Anything below five is a vocabulary gap worth closing this sprint.</div>
+  </div>
+</div>
+
+<!-- S3: THE THREE-ASSISTANT LINEUP -->
+<div class="slide" id="s3">
+  <div class="ey">Foundation 02 · The Three-Tool Lineup</div>
+  <h2 class="ti">Three Assistants, <span class="gr">Three Different Personalities</span></h2>
+  <div class="rl"></div>
+  <p class="sb">No single assistant is best at everything. The pattern below holds for most QE brainstorms — but the team capability you're building is knowing <em>which</em> to reach for, <em>when</em>.</p>
+  <div class="tools">
+    <div class="tlc t1">
+      <div class="tlc-tag">ASSISTANT 01</div>
+      <span class="tlc-ic">💚</span>
+      <div class="tlc-h">The Structured Brainstormer</div>
+      <div class="tlc-sec">STRENGTHS</div>
+      <div class="tlc-li"><span class="tk">✓</span>Long, well-organised lists &amp; broad coverage</div>
+      <div class="tlc-li"><span class="tk">✓</span>Many scenarios per single prompt</div>
+      <div class="tlc-li"><span class="tk">✓</span>Good "what would QE likely miss?" reframes</div>
+      <div class="tlc-sec">WATCH OUT</div>
+      <div class="tlc-li"><span class="warn">⚠</span>Occasional confident-but-invented API references</div>
+      <div class="tlc-tag-row"><span class="tlc-pill">test ideation</span><span class="tlc-pill">edge cases</span><span class="tlc-pill">checklists</span></div>
+    </div>
+    <div class="tlc t2">
+      <div class="tlc-tag">ASSISTANT 02</div>
+      <span class="tlc-ic">💜</span>
+      <div class="tlc-h">The Deep Reasoner</div>
+      <div class="tlc-sec">STRENGTHS</div>
+      <div class="tlc-li"><span class="tk">✓</span>Long, nuanced documents &amp; multi-step logic</div>
+      <div class="tlc-li"><span class="tk">✓</span>Strong "why this matters" risk framing</div>
+      <div class="tlc-li"><span class="tk">✓</span>Tends to ask clarifying questions before writing</div>
+      <div class="tlc-sec">WATCH OUT</div>
+      <div class="tlc-li"><span class="warn">⚠</span>Outputs are longer, less terse by default</div>
+      <div class="tlc-tag-row"><span class="tlc-pill">risk reasoning</span><span class="tlc-pill">long specs</span><span class="tlc-pill">RCA</span></div>
+    </div>
+    <div class="tlc t3">
+      <div class="tlc-tag">ASSISTANT 03</div>
+      <span class="tlc-ic">💙</span>
+      <div class="tlc-h">The In-Suite Operator</div>
+      <div class="tlc-sec">STRENGTHS</div>
+      <div class="tlc-li"><span class="tk">✓</span>Sits inside the productivity ecosystem you use</div>
+      <div class="tlc-li"><span class="tk">✓</span>Pulls tenant context when permitted</div>
+      <div class="tlc-li"><span class="tk">✓</span>Best for inline tasks in IDE, docs, spreadsheets</div>
+      <div class="tlc-sec">WATCH OUT</div>
+      <div class="tlc-li"><span class="warn">⚠</span>Shorter outputs by default — sometimes too brief</div>
+      <div class="tlc-tag-row"><span class="tlc-pill">inline edits</span><span class="tlc-pill">M365 tasks</span><span class="tlc-pill">code completion</span></div>
+    </div>
+  </div>
+  <div class="tex">
+    <div class="tex-l">⚡ TINY EXERCISE · 45 SECONDS</div>
+    <div class="tex-q">Map one of your QE tasks from this week to the right assistant: long requirements doc → which one? Quick Gherkin in your IDE → which one? A bug-cluster brainstorm → which one? If you reached for the same one every time, you have a blind spot.</div>
+  </div>
+</div>
+
+<!-- S4: THE 30-MINUTE LAB -->
+<div class="slide" id="s4">
+  <div class="ey">Hands-On · The 30-Minute Test Brainstorm Lab</div>
+  <h2 class="ti">One Story, <span class="gr">One Prompt, Three Tools</span></h2>
+  <div class="rl"></div>
+  <p class="sb">Pick one real user story currently in your backlog. Run the same prompt against all three assistants. Compare what each surfaces. The winner is rarely the model — it's the team that learns to read the differences.</p>
+  <div class="lab-row">
+    <div class="lc s1">
+      <div class="lc-mins">10 min</div>
+      <div class="lc-num">STEP 01</div>
+      <div class="lc-t">Set the story</div>
+      <div class="lc-d">Pick a real current user story — non-trivial enough to have edge cases, simple enough to fit in a paragraph. Strip any sensitive data first.</div>
+      <div class="lc-tip">Tip: an auth, payment or onboarding flow tends to produce the richest comparison.</div>
+    </div>
+    <div class="lc s2">
+      <div class="lc-mins">10 min</div>
+      <div class="lc-num">STEP 02</div>
+      <div class="lc-t">Run the same prompt — three times</div>
+      <div class="lc-d">"Generate 8 happy paths, 8 edge cases and 5 high-risk scenarios for the story below. Group by risk." Run it identically in all three assistants.</div>
+      <div class="lc-tip">Tip: change <em>nothing</em> between runs except the tool. That's the experiment.</div>
+    </div>
+    <div class="lc s3">
+      <div class="lc-mins">10 min</div>
+      <div class="lc-num">STEP 03</div>
+      <div class="lc-t">Score &amp; pick winners</div>
+      <div class="lc-d">Rate each on coverage, novelty (did it find a case you missed?), and risk callouts. The keepers go into the test plan. The losers teach you each tool's blind spot.</div>
+      <div class="lc-tip">Tip: keep a running "AI blind spots" doc for your domain.</div>
+    </div>
+  </div>
+  <div class="scor">
+    <div class="scor-hd">📊 SCORING MATRIX · YOUR TAKEAWAY FROM THE LAB</div>
+    <div class="scor-tbl">
+      <div class="scor-th">Dimension</div>
+      <div class="scor-th">Assistant 01</div>
+      <div class="scor-th">Assistant 02</div>
+      <div class="scor-th">Assistant 03</div>
+      <div class="scor-th">Your Winner</div>
+      <div class="scor-td lbl">Coverage breadth</div>
+      <div class="scor-td"><span class="num">_/10</span></div>
+      <div class="scor-td"><span class="num">_/10</span></div>
+      <div class="scor-td"><span class="num">_/10</span></div>
+      <div class="scor-td">?</div>
+      <div class="scor-td lbl">Edge-case novelty</div>
+      <div class="scor-td"><span class="num">_/10</span></div>
+      <div class="scor-td"><span class="num">_/10</span></div>
+      <div class="scor-td"><span class="num">_/10</span></div>
+      <div class="scor-td">?</div>
+      <div class="scor-td lbl">Risk callout depth</div>
+      <div class="scor-td"><span class="num">_/10</span></div>
+      <div class="scor-td"><span class="num">_/10</span></div>
+      <div class="scor-td"><span class="num">_/10</span></div>
+      <div class="scor-td">?</div>
+    </div>
+  </div>
+  <div class="ex-big">
+    <div class="ex-big-l">🚀 AFTER THE LAB · INSTALL THE HABIT</div>
+    <div class="ex-big-d">Publish one good prompt to a shared <strong>Prompt Wall</strong>. Just one. Make it your team's most reusable. That single act turns an individual win into team capability — and it's exactly how the 15% who scaled crossed the gap from the 89% who only pilot. Foundations isn't about tools. It's about <strong>shared habits</strong> — vocabulary, approved lineup, a repeatable lab. Now go run it.</div>
+  </div>
+</div>
+
+<!-- S5: CONCLUSION & KEY TAKEAWAYS -->
+<div class="slide" id="s5">
+  <div class="ey">Wrap-Up · Your QE Upgrade Checklist</div>
+  <h2 class="ti">Four <span class="gr">Foundations</span>. One <span class="gr">Shared Habit</span>.</h2>
+  <div class="rl"></div>
+  <p class="sb">Foundations isn't tooling — it's the shared OS your team runs on. Walk away with the paradox, the vocabulary, the lineup, and the lab. Then ship the habit.</p>
+  <div class="recap">
+    <div class="rc rc1">
+      <div class="rc-num">01</div>
+      <div class="rc-body">
+        <div class="rc-t">The paradox is the prompt</div>
+        <div class="rc-d">89% are piloting. Only 15% have scaled. Don't add another pilot — close the gap with a habit.</div>
+      </div>
+    </div>
+    <div class="rc rc2">
+      <div class="rc-num">02</div>
+      <div class="rc-body">
+        <div class="rc-t">Six words, one dictionary</div>
+        <div class="rc-d">LLM · Embedding · RAG · Agent · Hallucination · Drift. Share the vocabulary before you share a prompt.</div>
+      </div>
+    </div>
+    <div class="rc rc3">
+      <div class="rc-num">03</div>
+      <div class="rc-body">
+        <div class="rc-t">Three assistants, three jobs</div>
+        <div class="rc-d">Structured brainstormer · deep reasoner · in-suite operator. Pick by task, not by loyalty.</div>
+      </div>
+    </div>
+    <div class="rc rc4">
+      <div class="rc-num">04</div>
+      <div class="rc-body">
+        <div class="rc-t">30 minutes turns curiosity into a habit</div>
+        <div class="rc-d">One story. One prompt. Three tools. Score, keep the winners, publish to the Prompt Wall.</div>
+      </div>
+    </div>
+  </div>
+  <div class="ex-big">
+    <div class="ex-big-l">✨ ONE THING TO DO ON MONDAY</div>
+    <div class="ex-big-d">Run the 30-minute lab with one teammate. Publish the best prompt to a shared <strong>Prompt Wall</strong>. That single move is what separates the <strong>15% who scale</strong> from the <strong>89% who only pilot</strong>. The upgrade isn't installed when the tool arrives — it's installed when the habit does.</div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+<div id="controls">
+  <div class="ctrl-left">
+    <button class="cbtn cbtn-auto" id="btn-auto" onclick="toggleAuto()">▶ Auto-Play</button>
+    <button class="cbtn cbtn-voice" id="btn-voice" onclick="toggleVoice()">🔊 Voiceover</button>
+    <button class="cbtn cbtn-cap on" id="btn-cap" onclick="toggleCaption()" title="Toggle live captions" aria-pressed="true">💬 CC</button>
+    <div class="speed-wrap" title="Narration speed">
+      <span class="speed-wrap-lbl">Speed</span>
+      <select class="speed-select" id="sel-speed" onchange="setSpeed(this.value)" aria-label="Narration speed">
+        <option value="0.85">0.85×</option>
+        <option value="1.0" selected>1.0×</option>
+        <option value="1.15">1.15×</option>
+        <option value="1.35">1.35×</option>
+        <option value="1.6">1.6×</option>
+      </select>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <button class="cbtn cbtn-nav" id="btn-prev" onclick="go(cur-1)" disabled>◀</button>
+    <div class="dots-row" id="dots"></div>
+    <button class="cbtn cbtn-nav" id="btn-next" onclick="go(cur+1)">▶</button>
+  </div>
+  <div class="ctrl-right">
+    <span class="ch-lbl" id="ch-lbl">The Upgrade</span>
+    <span class="ctr-num" id="ctr">1 / 6</span>
+  </div>
+</div>
+<script>
+const TOTAL=6;let cur=0,synth=window.speechSynthesis,utt=null,voiceOn=false,autoOn=false,autoTmr=null,restartTmr=null;
+const SPEEDS=[0.85,1.0,1.15,1.35,1.6];let curSpeed=1.0;
+let captionOn=true; // dynamic caption visibility
+let captionTimer=null; // fallback time-based progression
+let usedBoundary=false; // becomes true when onboundary fires at least once
+const narrations=[
+"Welcome! Today we're talking about the foundations of AI for quality engineering — and yes, your QE operating system just got an upgrade. For two decades, the QE OS ran on scripts, spreadsheets and stand-ups. In late twenty twenty-five it received its biggest patch yet — generative AI quietly sat down at every QE desk. The patch is installed almost everywhere. The reboot, as we'll see, is the hard part. A short crash-course will give you the vocabulary, the three-assistant lineup, and a thirty-minute lab that turns curiosity into a habit. Quick warm-up — how many AI assistants does your team have approved? If the honest answer is everyone uses their own personal account, you're not alone, and you're not yet running the upgrade. Let's fix that.",
+"Here's the headline paradox from the twenty twenty-five to twenty twenty-six financial year data. Eighty-nine percent of organisations are now piloting or deploying generative AI in their quality workflows — the highest number ever recorded. Of those, thirty-seven percent have something live in production, while fifty-two percent are still in pilot. Eleven percent are now non-adopters, up from four percent the year before. That's not failure — that's strategic pause after the rush. But here's the punchline. Only fifteen percent have scaled enterprise-wide. Forty-three percent are still experimenting, and thirty percent are running limited, isolated use cases. The funnel from curiosity to scale is brutally narrow. The gap between piloting and scaling is exactly where this crash-course lives — and foundations is how teams cross it.",
+"Foundation one — the shared dictionary. Most AI evangelism in QE stalls at slogans because the words are not shared. So before you pilot a tool or argue about a hallucination, your team needs six terms. An LLM, a Large Language Model, is the neural network behind every chat assistant — it predicts the next token. An embedding is a numeric vector that captures meaning, so similar sentences sit close together. RAG, Retrieval-Augmented Generation, lets the model read your documents before answering. An agent is an LLM with tools, memory and a goal — it acts, it does not just reply. A hallucination is a confident, fluent answer that's factually wrong. And drift is the silent decay of quality over time as inputs and the world change. Own these six terms and you can join every conversation that follows. Tiny exercise — which can your team explain right now, without Googling? Anything below five is a vocabulary gap worth closing this sprint.",
+"Foundation two — the three-tool lineup. No single assistant is best at everything, and the team capability you're building is knowing which to reach for, when. The first assistant tends to be the structured brainstormer — long well-organised lists, broad coverage, many scenarios per prompt. Watch for occasional confidently-invented APIs. The second tends to be the deep reasoner — strong on long nuanced documents, risk framing, and clarifying questions before it writes. Watch for outputs that run long. The third tends to be the in-suite operator — sits inside your productivity tools, pulls tenant context when permitted, brilliant for inline tasks in your IDE, your docs and your spreadsheets. Watch for short outputs by default. Tiny exercise — map one of this week's QE tasks to the right assistant. A long requirements doc? A quick Gherkin in your IDE? A bug-cluster brainstorm? If you reached for the same one every time, you have a blind spot.",
+"And now the lab. Thirty minutes. Three steps. Step one, ten minutes — set the story. Pick one real current user story from your backlog, non-trivial enough to have edge cases, simple enough to fit in a paragraph. Strip any sensitive data. Auth, payment and onboarding flows produce the richest comparisons. Step two, ten minutes — run the same prompt three times. Generate eight happy paths, eight edge cases and five high-risk scenarios for the story below, grouped by risk. Run it identically in all three assistants. Change nothing between runs except the tool — that's the experiment. Step three, ten minutes — score each on coverage breadth, edge-case novelty, and risk callout depth. The keepers go into the test plan. The losers teach you each tool's blind spot. And here's the install-the-habit move — publish one good prompt to a shared Prompt Wall. Just one. That single act turns an individual win into team capability. It's exactly how the fifteen percent who scaled crossed the gap from the eighty-nine percent who only pilot. Foundations isn't about tools — it's about shared habits. Now go run it.",
+"Let's wrap up. Four foundations, one shared habit. First, the paradox is the prompt — eighty-nine percent are piloting, only fifteen percent have scaled, and the gap between them is exactly the work you're here to do. Don't add another isolated pilot — close the gap with a shared habit. Second, six words form your team's dictionary — LLM, embedding, RAG, agent, hallucination, and drift. Share the vocabulary before you share a prompt. Third, three assistants, three jobs — the structured brainstormer, the deep reasoner, and the in-suite operator. Pick by task, not by loyalty. And fourth, the thirty-minute lab is how curiosity becomes a habit — one story, one prompt, three tools, score, keep the winners, and publish to the Prompt Wall. One thing to do on Monday — run the lab with one teammate and publish one good prompt. That single move is what separates the fifteen percent who scale from the eighty-nine percent who only pilot. The upgrade isn't installed when the tool arrives. It's installed when the habit does. Thank you."
+];
+const CHAPTERS=[[0,'The Upgrade'],[2,'Foundations'],[4,'Hands-On Lab'],[5,'Wrap-Up']];
+const dotsEl=document.getElementById('dots');
+for(let i=0;i<TOTAL;i++){const d=document.createElement('div');d.className='dd'+(i===0?' on':'');d.id='dd'+i;d.onclick=()=>go(i);dotsEl.appendChild(d);}
+function getChapter(n){let ch=CHAPTERS[0];for(const c of CHAPTERS){if(n>=c[0])ch=c;}return ch;}
+
+function go(n){
+  if(n<0||n>=TOTAL)return;
+  stopVoice();
+  document.getElementById('s'+cur).classList.remove('active');
+  document.getElementById('dd'+cur).classList.remove('on');
+  cur=n;
+  document.getElementById('s'+cur).classList.add('active');
+  document.getElementById('dd'+cur).classList.add('on');
+  document.getElementById('ctr').textContent=(cur+1)+' / '+TOTAL;
+  document.getElementById('btn-prev').disabled=(cur===0);
+  document.getElementById('btn-next').disabled=(cur===TOTAL-1);
+  document.getElementById('prog-fill').style.width=((cur+1)/TOTAL*100)+'%';
+  document.getElementById('ch-lbl').textContent=getChapter(cur)[1];
+  ['ch1','ch2','ch3','ch4'].forEach((id,i)=>{const el=document.getElementById(id);if(!el)return;el.classList.toggle('active',cur>=CHAPTERS[i][0]&&(i===CHAPTERS.length-1||cur<CHAPTERS[i+1][0]));});
+  if(voiceOn||autoOn) scheduleSpeak(cur,250);
+}
+function jumpChapter(idx){go(CHAPTERS[idx][0]);}
+
+// scheduleSpeak waits a tick to let synth.cancel() actually take effect
+// before speak() — fixes the Chrome bug where back-to-back cancel+speak
+// silently drops the new utterance.
+function scheduleSpeak(n,delay){
+  if(restartTmr){clearTimeout(restartTmr);restartTmr=null;}
+  restartTmr=setTimeout(()=>{restartTmr=null;speak(n);},delay||120);
+}
+
+// ===== DYNAMIC CAPTION =====
+// Splits narration into "tokens" (words + their trailing whitespace/punct
+// preserved), then highlights one token at a time, synced to either the
+// browser's onboundary events (preferred) or a time-based estimate (fallback
+// for Safari and voices that don't fire boundary events).
+let capTokens=[];      // [{start,end,text}], char-offset based
+let capActiveIdx=-1;   // current token index
+let capRenderTimer=null;
+
+function tokenize(text){
+  // Match non-space runs. Each token keeps its trailing space so re-joining
+  // is exact. Falls through to a single token for edge cases.
+  const out=[];
+  const re=/\S+\s*/g;
+  let m;
+  while((m=re.exec(text))!==null){
+    out.push({start:m.index,end:m.index+m[0].length,text:m[0]});
+  }
+  if(!out.length)out.push({start:0,end:text.length,text:text});
+  return out;
+}
+
+function renderCaption(text,idx){
+  // Show a rolling window around the current token so the line stays short
+  // and readable. Roughly ~12 tokens behind and ~14 ahead.
+  if(!captionOn)return;
+  const tk=document.getElementById('v-ticker');
+  if(!tk||!tk.classList.contains('vis'))return;
+  const past=document.getElementById('vcap-past');
+  const now=document.getElementById('vcap-now');
+  const fut=document.getElementById('vcap-future');
+  if(!past||!now||!fut)return;
+  if(idx<0||idx>=capTokens.length){
+    past.textContent='';
+    now.textContent='';
+    fut.textContent=text.slice(0,200);
+    return;
+  }
+  const windowBack=12, windowFwd=14;
+  const s=Math.max(0,idx-windowBack);
+  const e=Math.min(capTokens.length,idx+windowFwd);
+  const pastText=(s>0?'… ':'')+capTokens.slice(s,idx).map(t=>t.text).join('');
+  const nowText=capTokens[idx].text.replace(/\s+$/,''); // trim trailing space for clean highlight
+  const trailing=capTokens[idx].text.length>nowText.length?' ':'';
+  const futText=capTokens.slice(idx+1,e).map(t=>t.text).join('')+(e<capTokens.length?' …':'');
+  past.textContent=pastText;
+  now.textContent=nowText;
+  fut.textContent=trailing+futText;
+}
+
+function advanceCaption(charIndex){
+  // Find the token containing this character offset
+  for(let i=Math.max(0,capActiveIdx);i<capTokens.length;i++){
+    const t=capTokens[i];
+    if(charIndex>=t.start && charIndex<t.end){
+      if(i!==capActiveIdx){
+        capActiveIdx=i;
+        renderCaption(narrations[cur],i);
+      }
+      return;
+    }
+  }
+  // Past the end — leave the last token highlighted
+}
+
+function startTimeBasedCaption(text){
+  // Fallback when onboundary doesn't fire (Safari, some Chrome voices).
+  // Estimate each token's duration from its length at the current speech
+  // rate and advance with setTimeout so each token gets its own dwell time.
+  if(captionTimer){clearInterval(captionTimer);captionTimer=null;}
+  const charsPerSec=14*curSpeed; // approx English narration rate
+  let i=0;
+  capActiveIdx=0;
+  renderCaption(text,0);
+  function step(){
+    if(usedBoundary){captionTimer=null;return;} // real boundary took over
+    if(!utt||!synth.speaking){captionTimer=setTimeout(step,200);return;} // paused — wait
+    i++;
+    if(i>=capTokens.length){captionTimer=null;return;}
+    capActiveIdx=i;
+    renderCaption(text,i);
+    const dwell=Math.max(110,1000*(capTokens[i].text.length||5)/charsPerSec);
+    captionTimer=setTimeout(step,dwell);
+  }
+  const firstDwell=Math.max(110,1000*(capTokens[0]?.text.length||5)/charsPerSec);
+  captionTimer=setTimeout(step,firstDwell);
+}
+
+function stopCaptionTimers(){
+  if(captionTimer){clearTimeout(captionTimer);clearInterval(captionTimer);captionTimer=null;}
+  if(capRenderTimer){clearTimeout(capRenderTimer);capRenderTimer=null;}
+}
+
+function toggleCaption(){
+  captionOn=!captionOn;
+  const btn=document.getElementById('btn-cap');
+  const tk=document.getElementById('v-ticker');
+  if(captionOn){
+    btn.classList.add('on');btn.classList.remove('off');
+    btn.setAttribute('aria-pressed','true');
+    btn.innerHTML='💬 CC';
+    tk.classList.remove('cap-off');
+    // Re-render at current position if voice is active
+    if(voiceOn&&capTokens.length){renderCaption(narrations[cur],capActiveIdx);}
+  }else{
+    btn.classList.remove('on');btn.classList.add('off');
+    btn.setAttribute('aria-pressed','false');
+    btn.innerHTML='💬 CC Off';
+    tk.classList.add('cap-off');
+  }
+}
+
+function speak(n){
+  if(!('speechSynthesis'in window))return;
+  if(synth.speaking||synth.pending){synth.cancel();}
+  stopCaptionTimers();
+  const text=narrations[n];
+  capTokens=tokenize(text);
+  capActiveIdx=-1;
+  usedBoundary=false;
+  const u=new SpeechSynthesisUtterance(text);
+  utt=u;
+  u.rate=curSpeed*0.95;
+  u.pitch=1.12;
+  u.lang='en-GB';
+  const voices=synth.getVoices();
+  const gb=voices.find(v=>v.lang==='en-GB'&&/female|zira|libby|sonia/i.test(v.name))
+        ||voices.find(v=>v.lang==='en-GB')
+        ||voices.find(v=>v.name.includes('Daniel'))
+        ||voices.find(v=>v.lang.startsWith('en'));
+  if(gb)u.voice=gb;
+  const tk=document.getElementById('v-ticker'),vd=document.getElementById('vdot');
+  tk.classList.add('vis');
+  vd.classList.add('on');
+  // Initial caption render
+  renderCaption(text,0);
+  capActiveIdx=0;
+
+  u.onboundary=(ev)=>{
+    if(utt!==u)return;
+    if(ev.name && ev.name!=='word')return; // ignore sentence boundaries
+    usedBoundary=true;
+    advanceCaption(ev.charIndex||0);
+  };
+  u.onstart=()=>{
+    if(utt!==u)return;
+    // Give the browser ~600ms to fire its first boundary event. If nothing
+    // arrives by then, fall back to time-based caption progression.
+    capRenderTimer=setTimeout(()=>{
+      if(utt===u && !usedBoundary){startTimeBasedCaption(text);}
+    },600);
+  };
+  u.onend=()=>{
+    if(utt!==u)return;
+    voiceOn=false;
+    utt=null;
+    stopCaptionTimers();
+    tk.classList.remove('vis');
+    vd.classList.remove('on');
+    document.getElementById('btn-voice').classList.remove('on');
+    document.getElementById('btn-voice').innerHTML='🔊 Voiceover';
+    if(autoOn){
+      if(cur<TOTAL-1){autoTmr=setTimeout(()=>{autoTmr=null;go(cur+1);},900);}
+      else{toggleAuto();}
+    }
+  };
+  u.onerror=(e)=>{
+    if(utt!==u)return;
+    voiceOn=false;
+    utt=null;
+    stopCaptionTimers();
+    tk.classList.remove('vis');
+    vd.classList.remove('on');
+    document.getElementById('btn-voice').classList.remove('on');
+    document.getElementById('btn-voice').innerHTML='🔊 Voiceover';
+  };
+  try{synth.speak(u);}catch(_){}
+  voiceOn=true;
+  document.getElementById('btn-voice').classList.add('on');
+  document.getElementById('btn-voice').innerHTML='⏹ Stop';
+}
+
+function stopVoice(){
+  if(restartTmr){clearTimeout(restartTmr);restartTmr=null;}
+  if(autoTmr){clearTimeout(autoTmr);autoTmr=null;}
+  stopCaptionTimers();
+  if(utt){utt.onend=null;utt.onerror=null;utt.onboundary=null;utt.onstart=null;utt=null;}
+  if(synth){try{synth.cancel();}catch(_){}}
+  voiceOn=false;
+  const tk=document.getElementById('v-ticker'),vd=document.getElementById('vdot');
+  if(tk)tk.classList.remove('vis');
+  if(vd)vd.classList.remove('on');
+  const bv=document.getElementById('btn-voice');
+  if(bv){bv.classList.remove('on');bv.innerHTML='🔊 Voiceover';}
+}
+
+function toggleVoice(){if(voiceOn){stopVoice();return;}speak(cur);}
+
+function toggleAuto(){
+  autoOn=!autoOn;
+  const btn=document.getElementById('btn-auto');
+  if(autoOn){
+    btn.classList.add('stop');
+    btn.innerHTML='⏹ Stop Auto';
+    if(cur===TOTAL-1)go(0);
+    scheduleSpeak(cur,300);
+  }else{
+    btn.classList.remove('stop');
+    btn.innerHTML='▶ Auto-Play';
+    stopVoice();
+  }
+}
+
+// Speed change via dropdown. Restart narration so the new rate takes effect.
+// Critical fix: previously the speed change would only restart voice if it
+// was actively speaking — but autoOn could be true while between slides, so
+// the new rate would silently apply only on the next slide. And the restart
+// itself was synchronous on top of synth.cancel(), which Chrome swallows.
+// Now we always (a) reschedule with a delay if voice or auto is on, and (b)
+// preserve autoOn across the restart.
+function setSpeed(v){
+  curSpeed=parseFloat(v)||1.0;
+  const shouldResume=(voiceOn||autoOn);
+  if(shouldResume){
+    stopCaptionTimers();
+    if(utt){utt.onend=null;utt.onerror=null;utt.onboundary=null;utt.onstart=null;utt=null;}
+    if(synth){try{synth.cancel();}catch(_){}}
+    voiceOn=false;
+    const bv=document.getElementById('btn-voice');
+    if(bv){bv.classList.remove('on');bv.innerHTML='🔊 Voiceover';}
+    scheduleSpeak(cur,260);
+  }
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.target&&(e.target.tagName==='SELECT'||e.target.tagName==='INPUT'))return;
+  if(e.key==='ArrowRight')go(cur+1);
+  if(e.key==='ArrowLeft')go(cur-1);
+  if(e.key===' '){e.preventDefault();toggleVoice();}
+  if(e.key==='a'||e.key==='A')toggleAuto();
+  if(e.key==='c'||e.key==='C')toggleCaption();
+});
+
+if(synth){
+  synth.getVoices();
+  synth.onvoiceschanged=()=>synth.getVoices();
+}
+
+// Chrome workaround: speechSynthesis sometimes stops mid-utterance after ~15s
+// of speech. Keep it alive with a periodic pause/resume nudge.
+setInterval(()=>{
+  if(synth&&synth.speaking&&!synth.paused){
+    try{synth.pause();synth.resume();}catch(_){}
+  }
+},10000);
+</script>
+</body></html>
